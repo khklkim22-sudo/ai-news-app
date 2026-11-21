@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트
 
-개인용 AI 뉴스 수집기. RSS(TechCrunch AI, The Verge AI)로 해외 AI 뉴스를 수동 수집 → Claude로 한국어 제목·요약·카테고리 분류 → 카드 UI로 표시 → 선택한 기사를 Notion에 저장. **요구사항·데이터 모델·API·구현 순서의 기준 문서는 `PRD.md`** 이며, 기능 작업 전 해당 섹션을 먼저 확인한다. 현재 상태: create-next-app 스캐폴드 + 의존성 설치만 완료, 앱 코드 미작성 (PRD 12장 구현 순서대로 진행).
+개인용 AI 뉴스 수집기. RSS(TechCrunch AI, The Verge AI)로 해외 AI 뉴스를 수동 수집 → Claude로 한국어 제목·요약·카테고리 분류 → 카드 UI로 표시 → 선택한 기사를 Notion에 저장. **요구사항·데이터 모델·API·구현 순서의 기준 문서는 `PRD.md`** 이며, 기능 작업 전 해당 섹션을 먼저 확인한다. **화면·컴포넌트 작업 시 스타일 기준은 `ui.md`** (색상·타이포·Tailwind 클래스·컴포넌트 구조·상태 화면)이며, UI 코드를 작성하기 전에 반드시 확인하고 따른다. 현재 상태: create-next-app 스캐폴드 + 의존성 설치만 완료, 앱 코드 미작성 (PRD 12장 구현 순서대로 진행).
 
 ## 명령어
 
