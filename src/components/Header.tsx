@@ -4,20 +4,20 @@ import { SignOutButton, UserButton } from "@clerk/nextjs";
 
 export default function Header() {
   return (
-    <header className="flex h-14 items-center justify-between border-b border-zinc-200 bg-white px-6 dark:border-zinc-800 dark:bg-zinc-950">
-      <span className="font-semibold text-zinc-900 dark:text-zinc-50">
-        AI 뉴스 수집기
-      </span>
-      <div className="flex items-center gap-3">
-        <UserButton />
-        <SignOutButton redirectUrl="/sign-in">
-          <button
-            type="button"
-            className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-          >
-            로그아웃
-          </button>
-        </SignOutButton>
+    <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <h1 className="text-lg font-bold text-gray-900">AI 뉴스 수집기</h1>
+        <div className="flex items-center gap-2">
+          <UserButton />
+          <SignOutButton redirectUrl="/sign-in">
+            <button
+              type="button"
+              className="rounded-lg px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            >
+              로그아웃
+            </button>
+          </SignOutButton>
+        </div>
       </div>
     </header>
   );
