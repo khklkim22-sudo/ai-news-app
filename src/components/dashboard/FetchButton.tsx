@@ -63,7 +63,7 @@ export default function FetchButton({
   );
 }
 
-function toNotice({ added, failed, feedErrors }: FetchNewsResult): FetchNotice {
+function toNotice({ added, failed, feedErrors, noCategories }: FetchNewsResult): FetchNotice {
   const parts = [added > 0 ? `새 뉴스 ${added}건 추가` : "새 뉴스가 없습니다"];
   if (failed > 0) parts.push(`실패 ${failed}건`);
   let message = parts.join(", ");
@@ -71,8 +71,11 @@ function toNotice({ added, failed, feedErrors }: FetchNewsResult): FetchNotice {
     const names = feedErrors.map((e) => SOURCE_LABELS[e.source] ?? e.source).join(", ");
     message += ` · ${names} 피드를 가져오지 못했습니다`;
   }
+  if (noCategories) {
+    message += " · 등록된 카테고리가 없어 분류하지 못했습니다. 카테고리를 추가하면 다음 수집부터 분류됩니다";
+  }
   return {
-    kind: failed > 0 || feedErrors.length > 0 ? "error" : "success",
+    kind: failed > 0 || feedErrors.length > 0 || noCategories ? "error" : "success",
     message,
   };
 }
