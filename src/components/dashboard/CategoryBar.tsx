@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Category } from "@/db/schema";
 import type { CategoryFilter } from "@/lib/articles";
+import AddCategoryButton from "./AddCategoryButton";
 
 const tabBase = "rounded-full border px-4 py-1.5 text-sm transition-colors";
 const tabDefault = `${tabBase} border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50`;
@@ -15,7 +16,7 @@ export default function CategoryBar({
   categories: Category[];
   selected: CategoryFilter;
 }) {
-  // 순서: 전체 → 등록된 카테고리(생성순) → 미분류 (ui.md 3.3)
+  // 순서: 전체 → 등록된 카테고리(생성순) → 미분류 → [+ 추가] (ui.md 3.3)
   const tabs: { key: CategoryFilter; label: string; href: string }[] = [
     { key: "all", label: "전체", href: "/dashboard" },
     ...categories.map((c) => ({
@@ -41,6 +42,7 @@ export default function CategoryBar({
           </Link>
         );
       })}
+      <AddCategoryButton />
     </nav>
   );
 }
