@@ -1,6 +1,7 @@
 import type { ArticleSource } from "@/db/schema";
 import type { ArticleListItem } from "@/lib/articles";
 import { formatPublishedAt } from "@/lib/format";
+import SaveNewsButton from "./SaveNewsButton";
 
 const SOURCES: Record<ArticleSource, { label: string; badge: string }> = {
   techcrunch: { label: "TechCrunch", badge: "bg-green-50 text-green-700" },
@@ -71,11 +72,7 @@ export default function NewsCard({
           >
             {formatPublishedAt(article.publishedAt, now)}
           </time>
-          {article.notionPageId && (
-            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
-              ✓ 저장됨
-            </span>
-          )}
+          <SaveNewsButton articleId={article.id} saved={!!article.notionPageId} />
         </div>
       </div>
     </article>
