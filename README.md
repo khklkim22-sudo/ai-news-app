@@ -91,6 +91,24 @@ npm run dev
 | `npx drizzle-kit generate` | `schema.ts` 변경으로 마이그레이션 생성 |
 | `npx drizzle-kit migrate` | Neon에 마이그레이션 적용 |
 
+## GitHub에 올리기 (푸시)
+
+원격 저장소: `https://github.com/khklkim22-sudo/ai-news-app.git` (`origin`, 기본 브랜치 `main`)
+
+작업을 마칠 때마다 아래 순서로 올립니다.
+
+```bash
+git status                     # 바뀐 파일 확인
+git add .                      # 변경 사항 모두 담기 (.env*는 .gitignore로 제외됨)
+git commit -m "변경 내용 요약"   # 커밋
+git push                       # origin/main으로 푸시
+```
+
+- 올리기 전에 `npm run lint`, `npm run build`로 오류가 없는지 확인하는 것을 권장합니다.
+- `.env.local` 같은 비밀 값 파일은 절대 커밋하지 않습니다. `git status`에 보이면 `git add .` 전에 확인하세요.
+- 다른 곳에서 먼저 푸시해 거절(rejected)되면 `git pull --rebase` 후 다시 `git push` 합니다.
+- 새로 클론한 저장소라면 처음 한 번은 `git push -u origin main`으로 추적 브랜치를 설정합니다.
+
 ## 프로젝트 구조
 
 ```
