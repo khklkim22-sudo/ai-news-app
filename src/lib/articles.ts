@@ -1,5 +1,5 @@
 import { asc, desc, eq, isNull } from "drizzle-orm";
-import { connection } from "next/server";
+import { auth } from "@clerk/nextjs/server";
 import { db } from "@/db";
 import { articles, categories } from "@/db/schema";
 
@@ -16,9 +16,13 @@ export function parseCategoryFilter(
   return Number.isInteger(id) && id > 0 ? id : "all";
 }
 
+/** 로그인 확인 (로그아웃 상태면 /sign-in으로 리다이렉트). 요청 시점에만 실행된다. */
+async function requireSignedIn() {
+  await auth.protect();
+}
+
 export async function getCategories() {
-  // DB 조회는 요청 시점에 실행 (프리렌더 제외)
-  await connection();
+  await requireSignedIn();
   return db.select().from(categories).orderBy(asc(categories.createdAt));
 }
 
@@ -27,7 +31,7 @@ export async function getCategories() {
  * 상대 시간 표시용으로 조회 시각(`fetchedAt`)도 함께 반환한다.
  */
 export async function getArticles(filter: CategoryFilter) {
-  await connection();
+  await requireSignedIn();
   const items = await queryArticles(filter);
   return { items, fetchedAt: Date.now() };
 }
